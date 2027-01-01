@@ -1,6 +1,6 @@
 ﻿# ============================================================================
 # NillyBatch Pro — Universal Windows 10/11 Installer (Zero Admin · Portable)
-# created by Nilly graphics (Sotiris Christos) — https://nillygraphics.com/
+# created by Nilly graphics — https://nillygraphics.com/
 # Ultra-Light Batch Image Optimizer, Watermark & Greeklish SEO File Renamer
 # ============================================================================
 param([switch]$Silent)
@@ -14,7 +14,7 @@ $srcPath = Join-Path $root 'desktop\NillyBatchPro.cs'
 Write-Host ''
 Write-Host '  ============================================================' -ForegroundColor Cyan
 Write-Host '   NillyBatch Pro — Ultra-Light Batch Image & Rename Studio' -ForegroundColor White
-Write-Host '   created by Nilly graphics (Sotiris Christos)' -ForegroundColor DarkGray
+Write-Host '   created by Nilly graphics' -ForegroundColor DarkGray
 Write-Host '   https://nillygraphics.com/' -ForegroundColor DarkGray
 Write-Host '  ============================================================' -ForegroundColor Cyan
 Write-Host ''
@@ -23,7 +23,8 @@ Write-Host ''
 Get-ChildItem -Path $root -Recurse -File -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
 
 # 2. Auto-compile NillyBatchPro.exe on any Windows 10/11 PC if missing or older than source
-$needBuild = (-not (Test-Path $exePath)) -or ((Test-Path $srcPath) -and ((Get-Item $srcPath).LastWriteTimeUtc -gt (Get-Item $exePath).LastWriteTimeUtc))
+$sources = @(Get-ChildItem -LiteralPath (Join-Path $root 'desktop') -Filter '*.cs' -File)
+$needBuild = !(Test-Path $exePath) -or @($sources | Where-Object { $_.LastWriteTimeUtc -gt (Get-Item $exePath).LastWriteTimeUtc }).Count -gt 0
 if ($needBuild) {
     $fxDir = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
     if (-not (Test-Path "$fxDir\csc.exe")) { $fxDir = 'C:\Windows\Microsoft.NET\Framework\v4.0.30319' }
@@ -32,12 +33,12 @@ if ($needBuild) {
     if (-not (Test-Path $csc)) { throw 'Δεν βρέθηκε ο .NET Framework 4.x C# compiler (csc.exe).' }
     Write-Host '  [1/3] Μεταγλώττιση NillyBatchPro.exe (100% Native Windows Studio Host)...' -ForegroundColor Yellow
     $cscArgs = @(
-        '/nologo', '/target:winexe', '/optimize+', '/utf8output', "/out:$exePath",
-        '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
+        '/noconfig', '/nologo', '/target:winexe', '/optimize+', '/utf8output', "/out:$exePath",
+        '/r:System.dll', '/r:System.Core.dll', '/r:System.Security.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
         "/r:$wpf\PresentationCore.dll", "/r:$wpf\WindowsBase.dll", "/r:$fxDir\System.Xaml.dll"
     )
-    if (Test-Path $icoPath) { $cscArgs += "/win32icon:$icoPath" }
-    $cscArgs += $srcPath
+    if (Test-Path $icoPath) { $cscArgs += "/win32icon:$icoPath", "/resource:$icoPath,NillyBatchPro.ico" }
+    foreach ($file in $sources) { $cscArgs += $file.FullName }
     & $csc @cscArgs
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $exePath)) {
         throw "Αποτυχία μεταγλώττισης NillyBatchPro.exe (exit $LASTEXITCODE)"

@@ -1,6 +1,6 @@
-// ============================================================================
+﻿// ============================================================================
 // NillyBatch Pro — Ultra-Light Native Batch Image Optimizer & File Renamer
-// created by Nilly graphics (Sotiris Christos) — https://nillygraphics.com/
+// created by Nilly graphics — https://nillygraphics.com/
 // Strictly C# 5 compatible (.NET Framework 4.x csc.exe — 0 external DLLs)
 // Replaces Adobe Bridge (1.95 GB) for daily batch tasks in ~85 KB · 0 MB idle RAM
 // ============================================================================
@@ -24,11 +24,11 @@ using System.Windows.Media.Imaging;
 
 [assembly: AssemblyTitle("NillyBatch Pro")]
 [assembly: AssemblyDescription("Ultra-Light Batch Image Resizer, Converter, Watermark & Greeklish SEO Renamer — created by Nilly graphics")]
-[assembly: AssemblyCompany("Nilly graphics (Sotiris Christos) — https://nillygraphics.com/")]
+[assembly: AssemblyCompany("Nilly graphics — https://nillygraphics.com/")]
 [assembly: AssemblyProduct("NillyBatch Pro")]
-[assembly: AssemblyCopyright("Copyright (c) 2026 Nilly graphics (Sotiris Christos)")]
-[assembly: AssemblyVersion("1.2.4.0")]
-[assembly: AssemblyFileVersion("1.2.4.0")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Nilly graphics")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
 
 namespace NillyBatchPro
 {
@@ -85,22 +85,22 @@ namespace NillyBatchPro
         {
             BatchTheme t = new BatchTheme();
             t.IsDark = true;
-            t.WindowBg = Color.FromArgb(29, 31, 32);       // #1D1F20 Ariakit Charcoal
-            t.CardBg = Color.FromArgb(34, 36, 38);         // #222426 Ariakit Panel
-            t.CardBorder = Color.FromArgb(54, 57, 61);     // #36393D Hairline
+            t.WindowBg = Color.FromArgb(20, 21, 25);       // #1D1F20 Ariakit Charcoal
+            t.CardBg = Color.FromArgb(30, 32, 39);         // #222426 Ariakit Panel
+            t.CardBorder = Color.FromArgb(55, 60, 72);     // #36393D Hairline
             t.TextPrimary = Color.FromArgb(242, 244, 247);
-            t.TextMuted = Color.FromArgb(154, 160, 168);
-            t.BtnBg = Color.FromArgb(39, 41, 43);          // #27292B Surface
+            t.TextMuted = Color.FromArgb(166, 177, 196);
+            t.BtnBg = Color.FromArgb(37, 40, 49);          // #27292B Surface
             t.BtnHover = Color.FromArgb(48, 51, 54);
-            t.BtnPress = Color.FromArgb(34, 36, 38);
+            t.BtnPress = Color.FromArgb(30, 32, 39);
             t.AccentBg = Color.FromArgb(252, 150, 31);     // #FC961F Signature Orange
             t.AccentHover = Color.FromArgb(255, 169, 64);
             t.AccentText = Color.FromArgb(20, 21, 23);
             t.StudioAmber = Color.FromArgb(252, 150, 31);
-            t.InputBg = Color.FromArgb(24, 26, 27);        // #181A1B Recessed
+            t.InputBg = Color.FromArgb(15, 17, 21);        // #181A1B Recessed
             t.OkColor = Color.FromArgb(166, 226, 46);
             t.WarnColor = Color.FromArgb(240, 104, 118);
-            t.ListAltBg = Color.FromArgb(32, 34, 36);
+            t.ListAltBg = Color.FromArgb(35, 38, 46);
             return t;
         }
 
@@ -277,8 +277,8 @@ namespace NillyBatchPro
         public bool AutoRotateExif = true;
         public bool StripMetadata = true;
         public bool AddWatermark = false;
-        public string WatermarkText = "© Nilly graphics";
-        public int WatermarkPosition = 0; // 0=Bottom-Right, 1=Center, 2=Bottom-Left, 3=Tile
+        public string WatermarkText = "© Studio";
+        public int WatermarkPosition = 0; // 0=Κάτω δεξιά, 1=Center, 2=Κάτω αριστερά, 3=Tile
         public int WatermarkOpacity = 40; // 10..90
         public string Suffix = "";
         public bool SeoGreeklishNames = false;
@@ -526,7 +526,7 @@ namespace NillyBatchPro
                 SizeF sz = g.MeasureString(text, f);
                 float pad = Math.Max(12f, bmp.Width * 0.025f);
 
-                if (posMode == 3) // Tile Grid
+                if (posMode == 3) // Πλέγμα
                 {
                     g.TranslateTransform(bmp.Width / 2f, bmp.Height / 2f);
                     g.RotateTransform(-28f);
@@ -632,7 +632,7 @@ namespace NillyBatchPro
         public bool AddNumbering = false;
         public int NumStart = 1;
         public int NumPadding = 3;
-        public int NumPosition = 0; // 0=End (_001), 1=Start (001_), 2=ReplaceBase (prefix+001)
+        public int NumPosition = 0; // 0=Τέλος (_001), 1=Αρχή (001_), 2=ReplaceBase (prefix+001)
         public int CaseMode = 0; // 0=Keep, 1=lower, 2=UPPER, 3=Title
         public bool LowercaseExt = true;
     }
@@ -739,7 +739,7 @@ namespace NillyBatchPro
     // ========================================================================
     // 6. MAIN ULTRA-LIGHT STUDIO WINDOW (MainForm)
     // ========================================================================
-    internal class MainForm : Form
+    internal sealed partial class MainForm : Form
     {
         private BatchTheme _theme = BatchTheme.Win11Dark();
         private int _activeTab = 0;
@@ -757,8 +757,8 @@ namespace NillyBatchPro
         private int _imgSortCol = 0; private bool _imgSortAsc = true;
         private int _renSortCol = 0; private bool _renSortAsc = true;
         private bool _internalDrag = false;
-        private static readonly string[] ImgCols = new string[] { "Image File", "Original", "Output", "Status" };
-        private static readonly string[] RenCols = new string[] { "Original Filename", "New Filename (Live Preview)", "Status" };
+        private static readonly string[] ImgCols = new string[] { "Εικόνα", "Αρχικό", "Τελικό", "Κατάσταση" };
+        private static readonly string[] RenCols = new string[] { "Αρχικό όνομα", "Νέο όνομα", "Κατάσταση" };
         private ComboBox _cmbFmt, _cmbResize, _cmbWmPos;
         private TrackBar _trkQuality, _trkWmOpacity;
         private Label _lblQualityVal, _lblWmOpVal, _lblImgStats;
@@ -780,11 +780,13 @@ namespace NillyBatchPro
         private AkButton _btnRunRename, _btnUndoRename;
         private List<KeyValuePair<string, string>> _lastUndoLog = new List<KeyValuePair<string, string>>();
 
-        public MainForm(string[] args)
-        {
+        public MainForm(string[] args):this(args,null){}
+        internal MainForm(string[] args,FileStream lease) {
+            _lease=lease;
+            if(lease!=null && NillyShellAI.AccountScope.CanPersist)_owner=NillyShellAI.AccountScope.Key;
             this.Text = "NillyBatch Pro — Ultra-Light Batch Image & Rename Studio";
-            this.Size = new Size(980, 660);
-            this.MinimumSize = new Size(820, 560);
+            this.Size = new Size(1160, 790);
+            this.MinimumSize = new Size(914, 610);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.AllowDrop = true;
             this.KeyPreview = true;
@@ -798,7 +800,11 @@ namespace NillyBatchPro
             catch { }
 
             BuildUI();
-            if (!ReadSuiteDark(true)) _theme = BatchTheme.Win11Light();
+            LoadSettings();
+            FormClosing+=delegate(object sender, FormClosingEventArgs e){
+                if(_batchRunning && e.CloseReason==CloseReason.UserClosing){e.Cancel=true;MessageBox.Show(this,"Περίμενε να ολοκληρωθεί η μετατροπή ή πάτησε Διακοπή.","NillyBatch Pro");return;}
+                if(!ReloadProfile && Member && !SaveSettings())MessageBox.Show(this,"Οι ρυθμίσεις δεν αποθηκεύτηκαν.","NillyBatch Pro");
+            };
             ApplyTheme(_theme);
             SwitchTab(0);
 
@@ -829,25 +835,25 @@ namespace NillyBatchPro
             // 1. Top Ariakit Header Bar (bottom-indicator tabs + crisp vector actions)
             _topBar = new Panel();
             _topBar.Dock = DockStyle.Top;
-            _topBar.Height = 48;
+            _topBar.Height = 62;
             _topBar.Paint += delegate(object s, PaintEventArgs pe)
             {
                 using (Pen p = new Pen(_theme.CardBorder))
                     pe.Graphics.DrawLine(p, 0, _topBar.Height - 1, _topBar.Width, _topBar.Height - 1);
             };
 
-            _btnTabImg = MakeBtn("Εικόνες (Ctrl+1)", 128, 34, AkKind.Tab, AkIcon.None, delegate { SwitchTab(0); });
+            _btnTabImg = MakeBtn("Εικόνες", 128, 34, AkKind.Tab, AkIcon.None, delegate { SwitchTab(0); });
             _btnTabImg.Location = new Point(12, 8);
             _btnTabImg.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
 
-            _btnTabRen = MakeBtn("Μετονομασία (Ctrl+2)", 152, 34, AkKind.Tab, AkIcon.None, delegate { SwitchTab(1); });
+            _btnTabRen = MakeBtn("Μετονομασία", 152, 34, AkKind.Tab, AkIcon.None, delegate { SwitchTab(1); });
             _btnTabRen.Location = new Point(146, 8);
             _btnTabRen.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
 
             _btnAddFiles = MakeBtn("Αρχεία", 88, 28, AkKind.Secondary, AkIcon.Plus, delegate { PromptAddFiles(); });
             _btnAddFolder = MakeBtn("Φάκελος", 98, 28, AkKind.Secondary, AkIcon.Folder, delegate { PromptAddFolder(); });
             _btnClear = MakeBtn("Καθαρισμός", 108, 28, AkKind.Danger, AkIcon.Trash, delegate { ClearActiveList(); });
-            _btnTheme = MakeBtn("", 32, 28, AkKind.Secondary, AkIcon.Sun, delegate { ApplyTheme(_theme.IsDark ? BatchTheme.Win11Light() : BatchTheme.Win11Dark()); });
+            _btnTheme = MakeBtn("", 32, 28, AkKind.Secondary, AkIcon.Sun, delegate { ChangeTheme(); });
 
             _topBar.Controls.AddRange(new Control[] { _btnTabImg, _btnTabRen, _btnAddFiles, _btnAddFolder, _btnClear, _btnTheme });
             _topBar.Resize += delegate { LayoutTopBar(); _topBar.Invalidate(); };
@@ -860,12 +866,12 @@ namespace NillyBatchPro
             _lblFooter.Height = 26;
             _lblFooter.TextAlign = ContentAlignment.MiddleCenter;
             _lblFooter.Font = new Font("Segoe UI", 8.2f);
-            _lblFooter.Text = "NillyBatch Pro · Drag & Drop files or folders anywhere · 0 MB background RAM · created by Nilly graphics";
+            _lblFooter.Height=34; _lblFooter.Padding=new Padding(10,0,0,0); _lblFooter.TextAlign=ContentAlignment.MiddleLeft;
 
             // 3. Content Host
             _contentHost = new Panel();
             _contentHost.Dock = DockStyle.Fill;
-            _contentHost.Padding = new Padding(10, 4, 10, 6);
+            _contentHost.Padding = new Padding(16, 16, 4, 12);
 
             _panelImg = BuildImageBatchPanel();
             _panelRen = BuildBatchRenamePanel();
@@ -879,19 +885,18 @@ namespace NillyBatchPro
             this.Controls.Add(_contentHost);
             this.Controls.Add(_lblFooter);
             this.Controls.Add(_topBar);
+            BuildSuiteBar();
             LayoutTopBar();
         }
 
         private void LayoutTopBar()
         {
             if (_topBar == null || _btnTheme == null) return;
-            int w = Math.Max(600, _topBar.ClientSize.Width);
-            int pad = 12, gap = 6;
-            int rx = w - pad;
-            rx -= _btnTheme.Width; _btnTheme.Location = new Point(rx, 10); rx -= gap;
-            rx -= _btnClear.Width; _btnClear.Location = new Point(rx, 10); rx -= gap;
-            rx -= _btnAddFolder.Width; _btnAddFolder.Location = new Point(rx, 10); rx -= gap;
-            rx -= _btnAddFiles.Width; _btnAddFiles.Location = new Point(rx, 10);
+            if(_account==null)return;
+            int x=_topBar.ClientSize.Width-14;
+            foreach(Control c in new Control[]{_account,_btnTheme,_btnClear,_btnAddFolder,_btnAddFiles}){
+                c.Location=new Point(x-c.Width,(62-c.Height)/2);x-=c.Width+8;
+            }
         }
 
         // ====================================================================
@@ -909,96 +914,96 @@ namespace NillyBatchPro
             right.AutoScroll = true;
 
             int y = 4;
-            right.Controls.Add(MakeSec("OUTPUT FORMAT & QUALITY", 10, y)); y += 20;
+            right.Controls.Add(MakeSec("ΜΟΡΦΗ ΚΑΙ ΠΟΙΟΤΗΤΑ", 10, y)); y += 20;
 
-            _cmbFmt = new ComboBox();
+            _cmbFmt = SuiteChoice();
             _cmbFmt.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbFmt.Font = new Font("Segoe UI", 9.5f);
             _cmbFmt.Bounds = new Rectangle(10, y, 294, 26);
             _cmbFmt.Items.AddRange(new object[] {
-                "JPG (Web / E-Shop — smallest)",
-                "PNG (Lossless + Transparency)",
-                "TIFF (Print / Archival)",
-                "BMP (Uncompressed)",
-                "ICO (Multi-Size Windows Icon)",
-                "Keep Original Format"
+                "JPG  ·  Ιστός και e-shop",
+                "PNG  ·  Διαφάνεια",
+                "TIFF  ·  Εκτύπωση",
+                "BMP  ·  Χωρίς συμπίεση",
+                "ICO  ·  Εικονίδια Windows",
+                "Αρχική μορφή"
             });
             _cmbFmt.SelectedIndex = 0;
             right.Controls.Add(_cmbFmt); y += 34;
 
-            _lblQualityVal = MakeLbl("JPG Quality: 85%", 10, y, 294);
+            _lblQualityVal = MakeLbl("Ποιότητα JPG: 85%", 10, y, 294);
             right.Controls.Add(_lblQualityVal); y += 18;
 
-            _trkQuality = new TrackBar();
-            _trkQuality.Minimum = 30; _trkQuality.Maximum = 100; _trkQuality.Value = 85;
+            _trkQuality = new SuiteSlider();
+            _trkQuality.AutoSize=false; _trkQuality.Minimum = 30; _trkQuality.Maximum = 100; _trkQuality.Value = 85;
             _trkQuality.TickStyle = TickStyle.None;
             _trkQuality.Bounds = new Rectangle(6, y, 298, 28);
-            _trkQuality.Scroll += delegate { _lblQualityVal.Text = "JPG Quality: " + _trkQuality.Value + "%"; };
+            _trkQuality.Scroll += delegate { _lblQualityVal.Text = "Ποιότητα JPG: " + _trkQuality.Value + "%"; };
             right.Controls.Add(_trkQuality); y += 32;
 
-            right.Controls.Add(MakeSec("RESIZE PRESET (High-Quality Bicubic)", 10, y)); y += 20;
-            _cmbResize = new ComboBox();
+            right.Controls.Add(MakeSec("ΔΙΑΣΤΑΣΕΙΣ", 10, y)); y += 20;
+            _cmbResize = SuiteChoice();
             _cmbResize.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbResize.Font = new Font("Segoe UI", 9.5f);
             _cmbResize.Bounds = new Rectangle(10, y, 294, 26);
             _cmbResize.Items.AddRange(new object[] {
-                "Keep Original Dimensions",
-                "Web / HD — Max 1920 px",
-                "E-Shop / WooCommerce — Max 1200 px",
-                "Viber / Thumbnail — Max 800 px",
-                "Square 1080×1080 (Center Crop — IG)",
-                "Square 1080×1080 (White Pad — Skroutz)",
-                "Scale by Percentage (%)",
-                "Custom Max Width × Height (px)"
+                "Αρχικές διαστάσεις",
+                "Web / HD  ·  Έως 1920 px",
+                "E-shop  ·  Έως 1200 px",
+                "Μικρογραφία  ·  Έως 800 px",
+                "1080 × 1080  ·  Κεντρική περικοπή",
+                "1080 × 1080  ·  Λευκά περιθώρια",
+                "Ποσοστό (%)",
+                "Όριο πλάτους και ύψους (px)"
             });
             _cmbResize.SelectedIndex = 2;
             _cmbResize.SelectedIndexChanged += delegate { ToggleResizeCustomBoxes(); };
             right.Controls.Add(_cmbResize); y += 32;
 
-            right.Controls.Add(MakeLbl("Max W", 10, y + 3, 44));
-            _txtCustomW = MakeBox("1600", 54, y, 58);
+            right.Controls.Add(MakeLbl("Πλάτος", 10, y + 3, 51));
+            _txtCustomW = MakeBox("1600", 62, y, 50);
             right.Controls.Add(_txtCustomW);
-            right.Controls.Add(MakeLbl("Max H", 118, y + 3, 44));
+            right.Controls.Add(MakeLbl("Ύψος", 118, y + 3, 44));
             _txtCustomH = MakeBox("1600", 162, y, 58);
             right.Controls.Add(_txtCustomH);
             right.Controls.Add(MakeLbl("%", 228, y + 3, 20));
             _txtScalePct = MakeBox("50", 248, y, 56);
             right.Controls.Add(_txtScalePct); y += 34;
 
-            right.Controls.Add(MakeSec("OPTIMIZATION & FILENAME", 10, y)); y += 20;
-            _chkExifRot = MakeChk("Auto-Rotate EXIF & Strip GPS Metadata", true, 10, y); right.Controls.Add(_chkExifRot); y += 24;
-            _chkSeoName = MakeChk("Greeklish SEO filenames (α→a, spaces→-)", false, 10, y); right.Controls.Add(_chkSeoName); y += 24;
-            _chkOverwrite = MakeChk("Overwrite originals (default: \\NillyBatch_Output)", false, 10, y); right.Controls.Add(_chkOverwrite); y += 26;
+            right.Controls.Add(MakeSec("ΒΕΛΤΙΣΤΟΠΟΙΗΣΗ", 10, y)); y += 20;
+            _chkExifRot = MakeChk("Περιστροφή EXIF και αφαίρεση GPS", true, 10, y); right.Controls.Add(_chkExifRot); y += 24;
+            _chkSeoName = MakeChk("Ονόματα αρχείων σε Greeklish", false, 10, y); right.Controls.Add(_chkSeoName); y += 24;
+            _chkOverwrite = MakeChk("Αντικατάσταση πρωτοτύπων", false, 10, y); right.Controls.Add(_chkOverwrite); y += 26;
 
-            right.Controls.Add(MakeLbl("Suffix (optional):", 10, y + 3, 110));
+            right.Controls.Add(MakeLbl("Κατάληξη", 10, y + 3, 110));
             _txtSuffix = MakeBox("", 122, y, 182);
             right.Controls.Add(_txtSuffix); y += 34;
 
-            right.Controls.Add(MakeSec("WATERMARK (Client Proofs)", 10, y)); y += 20;
-            _chkWatermark = MakeChk("Add Text Watermark", false, 10, y); right.Controls.Add(_chkWatermark); y += 24;
-            _txtWmText = MakeBox("© Nilly graphics", 10, y, 180); right.Controls.Add(_txtWmText);
-            _cmbWmPos = new ComboBox();
+            right.Controls.Add(MakeSec("ΥΔΑΤΟΓΡΑΦΗΜΑ", 10, y)); y += 20;
+            _chkWatermark = MakeChk("Προσθήκη κειμένου", false, 10, y); right.Controls.Add(_chkWatermark); y += 24;
+            _txtWmText = MakeBox("", 10, y, 169); right.Controls.Add(_txtWmText);
+            _cmbWmPos = SuiteChoice();
             _cmbWmPos.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbWmPos.Font = new Font("Segoe UI", 9f);
-            _cmbWmPos.Bounds = new Rectangle(196, y, 108, 26);
-            _cmbWmPos.Items.AddRange(new object[] { "Bottom-Right", "Center", "Bottom-Left", "Tile Grid" });
+            _cmbWmPos.Bounds = new Rectangle(186, y, 118, 26);
+            _cmbWmPos.Items.AddRange(new object[] { "Κάτω δεξιά", "Κέντρο", "Κάτω αριστερά", "Πλέγμα" });
             _cmbWmPos.SelectedIndex = 0;
             right.Controls.Add(_cmbWmPos); y += 30;
 
-            _lblWmOpVal = MakeLbl("Opacity: 40%", 10, y, 100); right.Controls.Add(_lblWmOpVal);
-            _trkWmOpacity = new TrackBar();
-            _trkWmOpacity.Minimum = 10; _trkWmOpacity.Maximum = 90; _trkWmOpacity.Value = 40;
+            _lblWmOpVal = MakeLbl("Αδιαφάνεια: 40%", 10, y, 100); right.Controls.Add(_lblWmOpVal);
+            _trkWmOpacity = new SuiteSlider();
+            _trkWmOpacity.AutoSize=false; _trkWmOpacity.Minimum = 10; _trkWmOpacity.Maximum = 90; _trkWmOpacity.Value = 40;
             _trkWmOpacity.TickStyle = TickStyle.None;
             _trkWmOpacity.Bounds = new Rectangle(110, y - 4, 194, 26);
-            _trkWmOpacity.Scroll += delegate { _lblWmOpVal.Text = "Opacity: " + _trkWmOpacity.Value + "%"; };
+            _trkWmOpacity.Scroll += delegate { _lblWmOpVal.Text = "Αδιαφάνεια: " + _trkWmOpacity.Value + "%"; };
             right.Controls.Add(_trkWmOpacity); y += 32;
 
             // Progress + Action Buttons
-            _progBar = new ProgressBar();
-            _progBar.Bounds = new Rectangle(10, y, 294, 14);
+            _progBar = new SuiteProgress();
+            _progBar.Bounds = new Rectangle(10, y, 294, 7);
             right.Controls.Add(_progBar); y += 20;
 
-            _lblImgStats = MakeLbl("Drop images (JPG/PNG/WebP/HEIC/TIFF/RAW)", 10, y, 294);
+            _lblImgStats = MakeLbl("JPG, PNG, WebP, HEIC, TIFF και RAW", 10, y, 294);
             _lblImgStats.Height = 32;
             right.Controls.Add(_lblImgStats); y += 36;
 
@@ -1012,7 +1017,7 @@ namespace NillyBatchPro
             _btnCancelBatch.Enabled = false;
             right.Controls.Add(_btnCancelBatch); y += 44;
 
-            _btnOpenOut = MakeBtn("Άνοιγμα Φακέλου", 182, 32, AkKind.Secondary, AkIcon.Folder, delegate
+            _btnOpenOut = MakeBtn("Φάκελος εξόδου", 182, 32, AkKind.Secondary, AkIcon.Folder, delegate
             {
                 if (!string.IsNullOrEmpty(_lastOutDir) && Directory.Exists(_lastOutDir))
                     OpenFolderSmart(_lastOutDir);
@@ -1021,7 +1026,7 @@ namespace NillyBatchPro
             _btnOpenOut.Enabled = false;
             right.Controls.Add(_btnOpenOut);
 
-            _btnZipOut = MakeBtn("ZIP Φακέλου", 106, 32, AkKind.AccentOutline, AkIcon.Download, delegate
+            _btnZipOut = MakeBtn("ZIP", 106, 32, AkKind.AccentOutline, AkIcon.Download, delegate
             {
                 if (string.IsNullOrEmpty(_lastOutDir) || !Directory.Exists(_lastOutDir)) return;
                 string zipExe = FindSiblingExe("NillyZipPro", "NillyZipPro.exe");
@@ -1051,10 +1056,10 @@ namespace NillyBatchPro
             _lvImg.DrawItem += delegate(object s, DrawListViewItemEventArgs de) { de.DrawDefault = false; };
             _lvImg.DrawSubItem += OnDrawLvSubItem;
             _lvImg.Font = new Font("Segoe UI", 9f);
-            _lvImg.Columns.Add("Image File ▲", 260);
-            _lvImg.Columns.Add("Original", 82, HorizontalAlignment.Right);
-            _lvImg.Columns.Add("Output", 110, HorizontalAlignment.Right);
-            _lvImg.Columns.Add("Status", 130);
+            _lvImg.Columns.Add("Εικόνα ▲", 260);
+            _lvImg.Columns.Add("Αρχικό", 82, HorizontalAlignment.Right);
+            _lvImg.Columns.Add("Τελικό", 110, HorizontalAlignment.Right);
+            _lvImg.Columns.Add("Κατάσταση", 130);
             _lvImg.DragEnter += delegate(object s, DragEventArgs e) { if (_internalDrag) { e.Effect = DragDropEffects.None; return; } if (e.Data != null && e.Data.GetDataPresent(DataFormats.FileDrop)) e.Effect = DragDropEffects.Copy; };
             _lvImg.DragDrop += OnDragDropFiles;
             _lvImg.ItemDrag += delegate(object s, ItemDragEventArgs e) { if (e.Button == MouseButtons.Left) DragOutBatchFiles(_lvImg, _imgFiles); };
@@ -1098,66 +1103,66 @@ namespace NillyBatchPro
             right.AutoScroll = true;
 
             int y = 4;
-            right.Controls.Add(MakeSec("FIND & REPLACE", 10, y)); y += 20;
-            right.Controls.Add(MakeLbl("Find:", 10, y + 3, 58));
+            right.Controls.Add(MakeSec("ΕΥΡΕΣΗ ΚΑΙ ΑΝΤΙΚΑΤΑΣΤΑΣΗ", 10, y)); y += 20;
+            right.Controls.Add(MakeLbl("Εύρεση", 10, y + 3, 58));
             _txtFind = MakeBox("", 72, y, 232); _txtFind.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtFind); y += 30;
 
-            right.Controls.Add(MakeLbl("Replace:", 10, y + 3, 58));
+            right.Controls.Add(MakeLbl("Με", 10, y + 3, 58));
             _txtReplace = MakeBox("", 72, y, 232); _txtReplace.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtReplace); y += 30;
 
             _chkRegex = MakeChk("Regex (.*)", false, 10, y); _chkRegex.Width = 110; _chkRegex.CheckedChanged += delegate { RefreshRenamePreview(); };
-            _chkCaseSens = MakeChk("Case-Sensitive", false, 130, y); _chkCaseSens.Width = 140; _chkCaseSens.CheckedChanged += delegate { RefreshRenamePreview(); };
+            _chkCaseSens = MakeChk("Διάκριση πεζών", false, 130, y); _chkCaseSens.Width = 140; _chkCaseSens.CheckedChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_chkRegex); right.Controls.Add(_chkCaseSens); y += 30;
 
-            right.Controls.Add(MakeSec("SEO & GREEKLISH CLEANER", 10, y)); y += 20;
-            _chkGreeklish = MakeChk("Ελληνικά → greeklish-seo (URL/E-Shop ready)", true, 10, y);
+            right.Controls.Add(MakeSec("ΜΕΤΑΓΡΑΦΗ", 10, y)); y += 20;
+            _chkGreeklish = MakeChk("Ελληνικά σε Greeklish για URL", true, 10, y);
             _chkGreeklish.CheckedChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_chkGreeklish); y += 30;
 
-            right.Controls.Add(MakeSec("PREFIX & SUFFIX ({date}, {folder})", 10, y)); y += 20;
-            right.Controls.Add(MakeLbl("Prefix:", 10, y + 3, 58));
+            right.Controls.Add(MakeSec("ΠΡΟΣΘΗΚΕΣ  ·  {date}, {folder}", 10, y)); y += 20;
+            right.Controls.Add(MakeLbl("Αρχή", 10, y + 3, 58));
             _txtPrefix = MakeBox("", 72, y, 232); _txtPrefix.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtPrefix); y += 30;
 
-            right.Controls.Add(MakeLbl("Suffix:", 10, y + 3, 58));
+            right.Controls.Add(MakeLbl("Τέλος", 10, y + 3, 58));
             _txtSuffixRen = MakeBox("", 72, y, 232); _txtSuffixRen.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtSuffixRen); y += 34;
 
-            right.Controls.Add(MakeSec("AUTO-NUMBERING", 10, y)); y += 20;
-            _chkNumbering = MakeChk("Add Sequence Numbering (001, 002...)", false, 10, y);
+            right.Controls.Add(MakeSec("ΑΡΙΘΜΗΣΗ", 10, y)); y += 20;
+            _chkNumbering = MakeChk("Αύξων αριθμός (001, 002…)", false, 10, y);
             _chkNumbering.CheckedChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_chkNumbering); y += 26;
 
-            right.Controls.Add(MakeLbl("Start", 10, y + 3, 36));
+            right.Controls.Add(MakeLbl("Από", 10, y + 3, 36));
             _txtNumStart = MakeBox("1", 48, y, 48); _txtNumStart.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtNumStart);
 
-            right.Controls.Add(MakeLbl("Pad", 104, y + 3, 30));
-            _txtNumPad = MakeBox("3", 136, y, 40); _txtNumPad.TextChanged += delegate { RefreshRenamePreview(); };
+            right.Controls.Add(MakeLbl("Ψηφία", 101, y + 3, 40));
+            _txtNumPad = MakeBox("3", 141, y, 35); _txtNumPad.TextChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_txtNumPad);
 
-            _cmbNumPos = new ComboBox();
+            _cmbNumPos = SuiteChoice();
             _cmbNumPos.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbNumPos.Font = new Font("Segoe UI", 9f);
             _cmbNumPos.Bounds = new Rectangle(184, y, 120, 26);
-            _cmbNumPos.Items.AddRange(new object[] { "End (_001)", "Start (001_)", "Replace Name" });
+            _cmbNumPos.Items.AddRange(new object[] { "Τέλος (_001)", "Αρχή (001_)", "Αντί ονόματος" });
             _cmbNumPos.SelectedIndex = 0;
             _cmbNumPos.SelectedIndexChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_cmbNumPos); y += 34;
 
-            right.Controls.Add(MakeSec("CASE & EXTENSION", 10, y)); y += 20;
-            _cmbCaseMode = new ComboBox();
+            right.Controls.Add(MakeSec("ΠΕΖΑ ΚΑΙ ΚΕΦΑΛΑΙΑ", 10, y)); y += 20;
+            _cmbCaseMode = SuiteChoice();
             _cmbCaseMode.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbCaseMode.Font = new Font("Segoe UI", 9f);
             _cmbCaseMode.Bounds = new Rectangle(10, y, 146, 26);
-            _cmbCaseMode.Items.AddRange(new object[] { "Keep Case", "lowercase", "UPPERCASE", "Title Case" });
+            _cmbCaseMode.Items.AddRange(new object[] { "Χωρίς αλλαγή", "πεζά", "ΚΕΦΑΛΑΙΑ", "Αρχικά κεφαλαία" });
             _cmbCaseMode.SelectedIndex = 0;
             _cmbCaseMode.SelectedIndexChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_cmbCaseMode);
 
-            _chkLowerExt = MakeChk(".ext lowercase", true, 166, y + 2); _chkLowerExt.Width = 136;
+            _chkLowerExt = MakeChk("Πεζή επέκταση", true, 166, y + 2); _chkLowerExt.Width = 136;
             _chkLowerExt.CheckedChanged += delegate { RefreshRenamePreview(); };
             right.Controls.Add(_chkLowerExt); y += 38;
 
@@ -1186,9 +1191,9 @@ namespace NillyBatchPro
             _lvRen.DrawItem += delegate(object s, DrawListViewItemEventArgs de) { de.DrawDefault = false; };
             _lvRen.DrawSubItem += OnDrawLvSubItem;
             _lvRen.Font = new Font("Segoe UI", 9f);
-            _lvRen.Columns.Add("Original Filename ▲", 260);
-            _lvRen.Columns.Add("New Filename (Live Preview)", 270);
-            _lvRen.Columns.Add("Status", 75);
+            _lvRen.Columns.Add("Αρχικό όνομα ▲", 260);
+            _lvRen.Columns.Add("Νέο όνομα", 270);
+            _lvRen.Columns.Add("Κατάσταση", 75);
             _lvRen.DragEnter += delegate(object s, DragEventArgs e) { if (_internalDrag) { e.Effect = DragDropEffects.None; return; } if (e.Data != null && e.Data.GetDataPresent(DataFormats.FileDrop)) e.Effect = DragDropEffects.Copy; };
             _lvRen.DragDrop += OnDragDropFiles;
             _lvRen.ItemDrag += delegate(object s, ItemDragEventArgs e) { if (e.Button == MouseButtons.Left) DragOutBatchFiles(_lvRen, _renFiles); };
@@ -1263,7 +1268,7 @@ namespace NillyBatchPro
                 ListViewItem lvi = new ListViewItem(Path.GetFileName(f));
                 lvi.SubItems.Add(FormatBytes(bytes));
                 lvi.SubItems.Add("-");
-                lvi.SubItems.Add("Ready");
+                lvi.SubItems.Add("Έτοιμο");
                 lvi.Tag = f;
                 _lvImg.Items.Add(lvi);
             }
@@ -1285,6 +1290,7 @@ namespace NillyBatchPro
 
         private void AddDroppedPaths(string[] paths)
         {
+            if(_batchRunning)return;
             List<string> expanded = new List<string>();
             for (int i = 0; i < paths.Length; i++)
             {
@@ -1314,13 +1320,13 @@ namespace NillyBatchPro
                     ListViewItem lvi = new ListViewItem(Path.GetFileName(f));
                     lvi.SubItems.Add(FormatBytes(bytes));
                     lvi.SubItems.Add("-");
-                    lvi.SubItems.Add("Ready");
+                    lvi.SubItems.Add("Έτοιμο");
                     lvi.Tag = f;
                     _lvImg.Items.Add(lvi);
                     added++;
                 }
                 _lvImg.EndUpdate();
-                _lblImgStats.Text = _imgFiles.Count + " image(s) queued" + (added > 0 ? (" (+" + added + " added)") : "");
+                _lblImgStats.Text = "Εικόνες στην ουρά: " + _imgFiles.Count; UpdateEmpty();
             }
             else
             {
@@ -1359,13 +1365,13 @@ namespace NillyBatchPro
             if (_activeTab == 0)
             {
                 if (_batchRunning) return;
-                _imgFiles.Clear(); _lvImg.Items.Clear(); _progBar.Value = 0;
-                _lblImgStats.Text = "List cleared. Drop images to begin.";
+                _imgFiles.Clear(); _lvImg.Items.Clear(); _progBar.Value = 0; _progBar.Invalidate();
+                _lblImgStats.Text = "Η λίστα είναι κενή."; UpdateEmpty();
             }
             else
             {
                 _renFiles.Clear(); _lvRen.Items.Clear();
-                _lblRenStats.Text = "List cleared. Drop ANY files to rename.";
+                _lblRenStats.Text = "Η λίστα είναι κενή."; UpdateEmpty();
             }
         }
 
@@ -1377,7 +1383,7 @@ namespace NillyBatchPro
                 _imgFiles.RemoveAt(idx);
                 _lvImg.Items.RemoveAt(idx);
             }
-            _lblImgStats.Text = _imgFiles.Count + " image(s) queued";
+            _lblImgStats.Text = "Εικόνες στην ουρά: " + _imgFiles.Count; UpdateEmpty();
         }
 
         private void RemoveSelectedRenItems()
@@ -1419,18 +1425,19 @@ namespace NillyBatchPro
         {
             if (_batchRunning || _imgFiles.Count == 0)
             {
-                if (_imgFiles.Count == 0) MessageBox.Show("Πρόσθεσε πρώτα εικόνες (Drag & Drop ή + Add Files).", "NillyBatch Pro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (_imgFiles.Count == 0) MessageBox.Show("Σύρε εικόνες εδώ ή πάτησε «Αρχεία».", "NillyBatch Pro", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             BatchOptions opt = ReadBatchOptions();
+            if(opt.AddWatermark && string.IsNullOrWhiteSpace(opt.WatermarkText)){_txtWmText.Focus();_lblImgStats.Text="Συμπλήρωσε το κείμενο του υδατογραφήματος.";return;}
             List<string> work = new List<string>(_imgFiles);
-            _batchRunning = true;
+            _batchRunning = true; _btnTabRen.Enabled=false; _btnClear.Enabled=false; _btnAddFiles.Enabled=false; _btnAddFolder.Enabled=false;
             _batchCancel = false;
             _btnRunBatch.Enabled = false;
             _btnCancelBatch.Enabled = true;
             _btnOpenOut.Enabled = false;
             _progBar.Maximum = work.Count;
-            _progBar.Value = 0;
+            _progBar.Value = 0; _progBar.Invalidate();
 
             Stopwatch sw = Stopwatch.StartNew();
             Thread th = new Thread(delegate()
@@ -1471,7 +1478,7 @@ namespace NillyBatchPro
                                     item.ForeColor = _theme.WarnColor;
                                 }
                             }
-                            _progBar.Value = Math.Min(_progBar.Maximum, idx + 1);
+                            _progBar.Value = Math.Min(_progBar.Maximum, idx + 1); _progBar.Invalidate();
                         });
                     }
                 }
@@ -1481,7 +1488,7 @@ namespace NillyBatchPro
                 {
                     this.BeginInvoke((Action)delegate
                     {
-                        _batchRunning = false;
+                        _batchRunning = false; _btnTabRen.Enabled=true; _btnClear.Enabled=true; _btnAddFiles.Enabled=true; _btnAddFolder.Enabled=true;
                         _btnRunBatch.Enabled = true;
                         _btnCancelBatch.Enabled = false;
                         _lastOutDir = outDir;
@@ -1489,9 +1496,9 @@ namespace NillyBatchPro
                         _btnOpenOut.Enabled = hasOut;
                         _btnZipOut.Enabled = hasOut && FindSiblingExe("NillyZipPro", "NillyZipPro.exe") != null;
                         double savedPct = sumOld > 0 ? ((double)(sumOld - sumNew) / sumOld * 100.0) : 0;
-                        _lblImgStats.Text = string.Format("{0} OK{1} in {2:0.0}s\n{3} → {4} ({5:0.#}% saved)",
-                            okCnt, errCnt > 0 ? (", " + errCnt + " err") : "", sw.Elapsed.TotalSeconds,
-                            FormatBytes(sumOld), FormatBytes(sumNew), savedPct);
+                        _lblImgStats.Text = string.Format("{0} επιτυχίες{1} σε {2:0.0} s\n{3} → {4} ({5:0.#}% {6})",
+                            okCnt, errCnt > 0 ? (", " + errCnt + " σφάλματα") : "", sw.Elapsed.TotalSeconds,
+                            FormatBytes(sumOld), FormatBytes(sumNew), Math.Abs(savedPct),savedPct<0?"αύξηση":"μείωση");
                     });
                 }
             });
@@ -1536,12 +1543,12 @@ namespace NillyBatchPro
 
                 ListViewItem lvi = new ListViewItem(oldName);
                 lvi.SubItems.Add(newName);
-                lvi.SubItems.Add(changed ? "Rename" : "Same");
+                lvi.SubItems.Add(changed ? "Αλλαγή" : "Ίδιο");
                 lvi.ForeColor = changed ? _theme.OkColor : _theme.TextMuted;
                 _lvRen.Items.Add(lvi);
             }
             _lvRen.EndUpdate();
-            _lblRenStats.Text = _renFiles.Count + " file(s) · " + willChange + " will be renamed";
+            _lblRenStats.Text = "Αρχεία: " + _renFiles.Count + "    ·    Αλλαγές: " + willChange; UpdateEmpty();
         }
 
         private void ExecuteBatchRename()
@@ -1568,7 +1575,7 @@ namespace NillyBatchPro
                 }
             }
             RefreshRenamePreview();
-            _lblRenStats.Text = "Renamed " + ok + " file(s)" + (err > 0 ? (" (" + err + " errors)") : " cleanly!");
+            _lblRenStats.Text = "Μετονομασίες: " + ok + (err > 0 ? ("  ·  Σφάλματα: " + err) : "");
         }
 
         private void UndoLastRename()
@@ -1596,7 +1603,7 @@ namespace NillyBatchPro
             _lastUndoLog.Clear();
             _btnUndoRename.Enabled = false;
             RefreshRenamePreview();
-            _lblRenStats.Text = "Undo complete: restored " + ok + " filename(s)!";
+            _lblRenStats.Text = "Επαναφορά ονομάτων: " + ok;
         }
 
         // ====================================================================
@@ -1604,27 +1611,13 @@ namespace NillyBatchPro
         // ====================================================================
         public void SwitchTab(int idx)
         {
+            if(_batchRunning)return;
             _activeTab = idx;
+            UpdateEmpty();
             _panelImg.Visible = (idx == 0);
             _panelRen.Visible = (idx == 1);
             _btnTabImg.Active = (idx == 0); _btnTabImg.Invalidate();
             _btnTabRen.Active = (idx == 1); _btnTabRen.Invalidate();
-        }
-
-        private static bool ReadSuiteDark(bool fallback)
-        {
-            try
-            {
-                string p = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"NillySuite\suite.theme");
-                if (File.Exists(p))
-                {
-                    string s = File.ReadAllText(p, Encoding.ASCII).Trim();
-                    if (s.Equals("light", StringComparison.OrdinalIgnoreCase)) return false;
-                    if (s.Equals("dark", StringComparison.OrdinalIgnoreCase)) return true;
-                }
-            }
-            catch { }
-            return fallback;
         }
 
         private static string FindSiblingExe(string folder, string exeName)
@@ -1664,6 +1657,7 @@ namespace NillyBatchPro
             _lblFooter.BackColor = t.CardBg;
             _lblFooter.ForeColor = t.TextMuted;
             ApplyRecursive(this, t);
+            StyleSuite();
             _topBar.BackColor = t.CardBg;
             _topBar.Invalidate();
             RefreshRenamePreview();
@@ -1677,8 +1671,9 @@ namespace NillyBatchPro
                 else if (c is StudioButton) { ((StudioButton)c).Theme = t; c.Invalidate(); }
                 else if (c is TextBox || c is ComboBox) { c.BackColor = t.InputBg; c.ForeColor = t.TextPrimary; }
                 else if (c is ListView) { c.BackColor = t.CardBg; c.ForeColor = t.TextPrimary; }
-                else if (c is CheckBox) { c.ForeColor = t.TextPrimary; }
-                else if (c is TrackBar) { c.BackColor = t.WindowBg; }
+                else if (c is NillyHub.ConsentBox) { c.ForeColor=t.TextPrimary; ((NillyHub.ConsentBox)c).Ink=t.TextMuted; c.Invalidate(); }
+                else if(c is SuiteProgress){c.BackColor=t.CardBorder;c.ForeColor=t.AccentBg;c.Invalidate();}
+                else if (c is TrackBar) { c.BackColor = t.WindowBg; c.ForeColor=t.AccentBg; c.Invalidate(); }
                 else if (c is Label)
                 {
                     c.ForeColor = (c.Tag as string == "SEC") ? t.StudioAmber : ((c.Tag as string == "MUTED") ? t.TextMuted : t.TextPrimary);
@@ -1694,7 +1689,7 @@ namespace NillyBatchPro
         private AkButton MakeBtn(string text, int w, int h, AkKind kind, AkIcon icon, Action onClick)
         {
             AkButton b = new AkButton();
-            b.Kind = kind; b.Icon = icon;
+            b.Radius=9; b.Kind = kind; b.Icon = icon;
             b.Text = text; b.Size = new Size(w, h);
             b.Font = new Font("Segoe UI", 8.8f, FontStyle.Bold);
             b.Click += delegate { if (onClick != null) onClick(); };
@@ -1732,7 +1727,7 @@ namespace NillyBatchPro
 
         private CheckBox MakeChk(string text, bool chk, int x, int y)
         {
-            CheckBox cb = new CheckBox();
+            CheckBox cb = new NillyHub.ConsentBox();
             cb.UseMnemonic = false;
             cb.Text = text; cb.Checked = chk; cb.Bounds = new Rectangle(x, y, 294, 22);
             cb.Font = new Font("Segoe UI", 8.8f);
@@ -1788,9 +1783,17 @@ namespace NillyBatchPro
             if (args != null && args.Length > 0 && args[0] == "--test-smoke")
                 return RunSmokeTest(args.Length > 1 ? args[1] : null);
 
-            MainForm mf = new MainForm(args);
-            mf.Shown += delegate { Native.TrimMemory(); };
-            Application.Run(SuiteUpdater.Attach(mf, "nillybatch-pro", "NillyBatch-Pro", "Install_NillyBatchPro.ps1"));
+            bool reload;
+            do {
+                FileStream lease=null;
+                try { lease=NillyShellAI.AccountScope.Open(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),true); }
+                catch(IOException){} catch(UnauthorizedAccessException){}
+                using(lease)using(var mf=new MainForm(args,lease)){
+                    mf.Shown += delegate { Native.TrimMemory(); };
+                    Application.Run(SuiteUpdater.Attach(mf,"nillybatch-pro","NillyBatch-Pro","Install_NillyBatchPro.ps1"));
+                    reload=mf.ReloadProfile; args=null;
+                }
+            } while(reload);
             return 0;
         }
 
@@ -1821,7 +1824,7 @@ namespace NillyBatchPro
                 opt.JpgQuality = 82;
                 opt.ResizeMode = 5; // Square 1080x1080 White Pad
                 opt.AddWatermark = true;
-                opt.WatermarkText = "© Nilly graphics";
+                opt.WatermarkText = "© Studio";
                 opt.SeoGreeklishNames = true;
                 BatchItemResult r = ImageBatchEngine.ProcessSingle(samplePng, opt);
                 sb.AppendLine("BATCH_RESIZE_OK=" + (r.Success && r.OutW == 1080 && r.OutH == 1080 && Path.GetFileName(r.OutputPath) == "fotografia-dokimis-1.jpg"));
@@ -2604,7 +2607,7 @@ namespace NillyBatchPro
             public void Show(AkButton anchor, string text)
             {
                 if (_anchor != null) Hide(_anchor);
-                _tip.BackColor = anchor.Dark ? System.Drawing.Color.FromArgb(34, 36, 38) : System.Drawing.Color.White;
+                _tip.BackColor = anchor.Dark ? System.Drawing.Color.FromArgb(30, 32, 39) : System.Drawing.Color.White;
                 _tip.ForeColor = anchor.Dark ? System.Drawing.Color.FromArgb(242, 244, 247) : System.Drawing.Color.FromArgb(26, 29, 33);
                 _anchor = anchor;
                 _shownAt = System.Environment.TickCount;
@@ -2649,17 +2652,17 @@ namespace NillyBatchPro
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
-            System.Drawing.Color parentBg = Parent != null ? Parent.BackColor : (Dark ? System.Drawing.Color.FromArgb(29, 31, 32) : System.Drawing.Color.FromArgb(248, 249, 250));
+            System.Drawing.Color parentBg = Parent != null ? Parent.BackColor : (Dark ? System.Drawing.Color.FromArgb(20, 21, 25) : System.Drawing.Color.FromArgb(248, 249, 250));
             g.Clear(parentBg);
 
             System.Drawing.Color accent = Dark ? System.Drawing.Color.FromArgb(252, 150, 31) : System.Drawing.Color.FromArgb(224, 118, 12);
             System.Drawing.Color accentHov = Dark ? System.Drawing.Color.FromArgb(255, 169, 64) : System.Drawing.Color.FromArgb(204, 102, 8);
-            System.Drawing.Color surf = Dark ? System.Drawing.Color.FromArgb(39, 41, 43) : System.Drawing.Color.White;
+            System.Drawing.Color surf = Dark ? System.Drawing.Color.FromArgb(37, 40, 49) : System.Drawing.Color.White;
             System.Drawing.Color surfHov = Dark ? System.Drawing.Color.FromArgb(50, 53, 56) : System.Drawing.Color.FromArgb(236, 239, 243);
-            System.Drawing.Color border = Dark ? System.Drawing.Color.FromArgb(58, 62, 66) : System.Drawing.Color.FromArgb(210, 216, 224);
+            System.Drawing.Color border = Dark ? System.Drawing.Color.FromArgb(55, 60, 72) : System.Drawing.Color.FromArgb(210, 216, 224);
             System.Drawing.Color borderHov = Dark ? System.Drawing.Color.FromArgb(84, 89, 95) : System.Drawing.Color.FromArgb(176, 184, 196);
             System.Drawing.Color fgMain = Dark ? System.Drawing.Color.FromArgb(242, 244, 247) : System.Drawing.Color.FromArgb(26, 29, 33);
-            System.Drawing.Color fgMuted = Dark ? System.Drawing.Color.FromArgb(154, 160, 168) : System.Drawing.Color.FromArgb(95, 104, 116);
+            System.Drawing.Color fgMuted = Dark ? System.Drawing.Color.FromArgb(166, 177, 196) : System.Drawing.Color.FromArgb(95, 104, 116);
             System.Drawing.Color fgDis = Dark ? System.Drawing.Color.FromArgb(92, 97, 104) : System.Drawing.Color.FromArgb(170, 178, 188);
 
             bool en = Enabled;
@@ -2677,7 +2680,7 @@ namespace NillyBatchPro
             else if (Kind == AkKind.AccentOutline)
             {
                 drawFill = true;
-                bg = en ? (_hov ? (Dark ? System.Drawing.Color.FromArgb(52, 42, 30) : System.Drawing.Color.FromArgb(255, 243, 228)) : surf) : (Dark ? System.Drawing.Color.FromArgb(32, 34, 36) : System.Drawing.Color.FromArgb(244, 246, 248));
+                bg = en ? (_hov ? (Dark ? System.Drawing.Color.FromArgb(52, 42, 30) : System.Drawing.Color.FromArgb(255, 243, 228)) : surf) : (Dark ? System.Drawing.Color.FromArgb(35, 38, 46) : System.Drawing.Color.FromArgb(244, 246, 248));
                 bd = en ? accent : border;
                 fg = en ? accent : fgDis;
             }
@@ -2705,7 +2708,7 @@ namespace NillyBatchPro
             else // Secondary (Ariakit tactile elevated pill)
             {
                 drawFill = true;
-                bg = en ? (Active ? (Dark ? System.Drawing.Color.FromArgb(52, 42, 30) : System.Drawing.Color.FromArgb(255, 243, 228)) : (_hov ? surfHov : surf)) : (Dark ? System.Drawing.Color.FromArgb(32, 34, 36) : System.Drawing.Color.FromArgb(245, 247, 249));
+                bg = en ? (Active ? (Dark ? System.Drawing.Color.FromArgb(52, 42, 30) : System.Drawing.Color.FromArgb(255, 243, 228)) : (_hov ? surfHov : surf)) : (Dark ? System.Drawing.Color.FromArgb(35, 38, 46) : System.Drawing.Color.FromArgb(245, 247, 249));
                 bd = en ? (Active ? accent : (_hov ? borderHov : border)) : (Dark ? System.Drawing.Color.FromArgb(44, 47, 50) : System.Drawing.Color.FromArgb(224, 228, 234));
                 fg = en ? (Active ? accent : fgMain) : fgDis;
             }
