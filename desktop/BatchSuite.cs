@@ -50,15 +50,7 @@ namespace NillyBatchPro
             _lblFooter.Tag="MUTED";
         }
         private void ShowAccountMenu() {
-            var menu=NillyHub.HubMenuColors.CreateMenu(_theme.IsDark,new Font("Segoe UI",10f));
-            var header=menu.Items.Add(Member?"Nilly Graphics   ·   Συνδεδεμένος":"Nilly Graphics   ·   Επισκέπτης");
-            header.ForeColor=_theme.AccentBg;
-            menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(Member?"Ο λογαριασμός μου":"Σύνδεση / Εγγραφή",null,delegate {BeginInvoke((Action)ManageAccount);});
-            menu.Items.Add(_theme.IsDark?"Φωτεινό θέμα":"Σκούρο θέμα",null,delegate{ChangeTheme();});
-            foreach(ToolStripItem item in menu.Items)if(!(item is ToolStripSeparator))item.Padding=new Padding(10,9,10,9);
-            menu.Closed+=delegate {BeginInvoke((Action)delegate{menu.Dispose();});};
-            menu.Show(_account,new Point(_account.Width-menu.PreferredSize.Width,_account.Height+4));
+            NillyHub.SuiteMenu.Open(_account,_theme.IsDark,ManageAccount,ChangeTheme);
         }
         private void StyleSuite(){
             _topBar.BackColor=_theme.CardBg;
