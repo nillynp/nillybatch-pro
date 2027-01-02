@@ -35,10 +35,8 @@ namespace NillyBatchPro
             _topBar.Controls.Add(_account);
             _btnTabImg.Bounds=new Rectangle(206,9,92,44);
             _btnTabRen.Bounds=new Rectangle(302,9,127,44);
-            _btnTheme.Size=new Size(36,34);
             _btnAddFiles.Height=_btnClear.Height=_btnAddFolder.Height=34;
             _btnTabImg.Hint="Εικόνες (Ctrl+1)"; _btnTabRen.Hint="Μετονομασία (Ctrl+2)";
-            _btnTheme.Hint="Αλλαγή θέματος";
             _emptyImg=EmptyPanel(_panelImg,false);
             _emptyRen=EmptyPanel(_panelRen,true);
             _lvImg.Resize+=delegate{FitColumns(_lvImg,false);};

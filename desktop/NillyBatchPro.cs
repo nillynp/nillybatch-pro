@@ -27,8 +27,8 @@ using System.Windows.Media.Imaging;
 [assembly: AssemblyCompany("Nilly graphics — https://nillygraphics.com/")]
 [assembly: AssemblyProduct("NillyBatch Pro")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Nilly graphics")]
-[assembly: AssemblyVersion("1.3.3.0")]
-[assembly: AssemblyFileVersion("1.3.3.0")]
+[assembly: AssemblyVersion("1.3.4.0")]
+[assembly: AssemblyFileVersion("1.3.4.0")]
 
 namespace NillyBatchPro
 {
@@ -746,7 +746,7 @@ namespace NillyBatchPro
 
         // Top Bar
         private Panel _topBar;
-        private AkButton _btnTabImg, _btnTabRen, _btnAddFiles, _btnAddFolder, _btnClear, _btnTheme;
+        private AkButton _btnTabImg, _btnTabRen, _btnAddFiles, _btnAddFolder, _btnClear;
         private Panel _contentHost;
         private Panel _panelImg, _panelRen;
         private Label _lblFooter;
@@ -853,9 +853,8 @@ namespace NillyBatchPro
             _btnAddFiles = MakeBtn("Αρχεία", 88, 28, AkKind.Secondary, AkIcon.Plus, delegate { PromptAddFiles(); });
             _btnAddFolder = MakeBtn("Φάκελος", 98, 28, AkKind.Secondary, AkIcon.Folder, delegate { PromptAddFolder(); });
             _btnClear = MakeBtn("Καθαρισμός", 108, 28, AkKind.Danger, AkIcon.Trash, delegate { ClearActiveList(); });
-            _btnTheme = MakeBtn("", 32, 28, AkKind.Secondary, AkIcon.Sun, delegate { ChangeTheme(); });
 
-            _topBar.Controls.AddRange(new Control[] { _btnTabImg, _btnTabRen, _btnAddFiles, _btnAddFolder, _btnClear, _btnTheme });
+            _topBar.Controls.AddRange(new Control[] { _btnTabImg, _btnTabRen, _btnAddFiles, _btnAddFolder, _btnClear });
             _topBar.Resize += delegate { LayoutTopBar(); _topBar.Invalidate(); };
 
             // 2. Bottom Footer
@@ -891,10 +890,10 @@ namespace NillyBatchPro
 
         private void LayoutTopBar()
         {
-            if (_topBar == null || _btnTheme == null) return;
+            if (_topBar == null) return;
             if(_account==null)return;
             int x=_topBar.ClientSize.Width-14;
-            foreach(Control c in new Control[]{_account,_btnTheme,_btnClear,_btnAddFolder,_btnAddFiles}){
+            foreach(Control c in new Control[]{_account,_btnClear,_btnAddFolder,_btnAddFiles}){
                 c.Location=new Point(x-c.Width,(62-c.Height)/2);x-=c.Width+8;
             }
         }
@@ -1653,7 +1652,6 @@ namespace NillyBatchPro
             this.BackColor = t.WindowBg;
             this.ForeColor = t.TextPrimary;
             if (this.IsHandleCreated) Native.SetDarkTitleBar(this.Handle, t.IsDark);
-            _btnTheme.Icon = t.IsDark ? AkIcon.Sun : AkIcon.Moon;
             _lblFooter.BackColor = t.CardBg;
             _lblFooter.ForeColor = t.TextMuted;
             ApplyRecursive(this, t);
